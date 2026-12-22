@@ -2593,6 +2593,13 @@
             <h3>
               Héctor Galeano Arbeláez
             </h3>
+            <p class="role">Presidente honorario</p>
+<button class="bio-btn" type="button" data-bio="bio-arbelaez">Ver perfil</button>
+<template id="bio-arbelaez">
+  <h3>Héctor Galeano Arbeláez</h3>
+  <p class="role">Presidente honorario</p>
+  <p>Perfil en preparación.</p>
+</template>
 
           </article>
 
@@ -2612,6 +2619,13 @@
             <h3>
               Héctor Galeano David
             </h3>
+            <p class="role">Director</p>
+<button class="bio-btn" type="button" data-bio="bio-david">Ver perfil</button>
+<template id="bio-david">
+  <h3>Héctor Galeano David</h3>
+  <p class="role">Director</p>
+  <p>Perfil en preparación.</p>
+</template>
 
           </article>
 
@@ -2900,5 +2914,29 @@
   });
 </script>
 
+<style>
+.bio-btn{margin-top:.6rem;padding:.5rem 1rem;border:1px solid currentColor;background:transparent;border-radius:999px;cursor:pointer;font:inherit}
+#bio-dialog{border:none;border-radius:16px;padding:2rem;max-width:min(560px,90vw);width:100%}
+#bio-dialog::backdrop{background:rgba(0,0,0,.55)}
+#bio-close{float:right;border:none;background:none;font-size:1.4rem;cursor:pointer;line-height:1}
+</style>
+<dialog id="bio-dialog">
+  <button id="bio-close" type="button" aria-label="Cerrar">×</button>
+  <div id="bio-content"></div>
+</dialog>
+<script>
+const bioDialog=document.getElementById('bio-dialog');
+const bioContent=document.getElementById('bio-content');
+document.querySelectorAll('.bio-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const tpl=document.getElementById(btn.dataset.bio);
+    bioContent.innerHTML='';
+    bioContent.appendChild(tpl.content.cloneNode(true));
+    bioDialog.showModal();
+  });
+});
+document.getElementById('bio-close').addEventListener('click',()=>bioDialog.close());
+bioDialog.addEventListener('click',e=>{if(e.target===bioDialog)bioDialog.close();});
+</script>
 </body>
 </html>
